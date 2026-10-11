@@ -1,0 +1,12 @@
+<% var term = site.categories.findOne({ name: page.category }); %>
+<header class="collection-header">
+  <a class="collection-back" href="<%- url_for('/blog/categories/') %>">← 全部分类</a>
+  <h1><%= page.category %></h1>
+  <p><%= term ? term.posts.length : page.posts.length %> 篇文章<% if (page.current > 1) { %> · 第 <%= page.current %> 页<% } %></p>
+</header>
+<div class="post-list">
+  <% page.posts.each(function(post){ %>
+    <%- partial('partial/post-card', {post: post}) %>
+  <% }) %>
+</div>
+<%- partial('partial/pagination') %>

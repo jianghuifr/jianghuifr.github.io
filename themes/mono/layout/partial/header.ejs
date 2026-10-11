@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="<%- url_for('/') %>"><%= config.title %></a>
+    <nav class="site-nav" id="site-nav">
+      <% for (var name in theme.menu) { %>
+        <a class="nav-link" href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
+      <% } %>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl/Cmd+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <%- partial('partial/theme-toggle', {home: false}) %>
+      <button class="nav-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav" type="button">
+        <svg class="nav-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="nav-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

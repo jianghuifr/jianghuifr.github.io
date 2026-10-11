@@ -1,0 +1,12 @@
+<% var term = site.tags.findOne({ name: page.tag }); %>
+<header class="collection-header">
+  <a class="collection-back" href="<%- url_for('/blog/tags/') %>">← 全部标签</a>
+  <h1>#<%= page.tag %></h1>
+  <p><%= term ? term.posts.length : page.posts.length %> 篇文章<% if (page.current > 1) { %> · 第 <%= page.current %> 页<% } %></p>
+</header>
+<div class="post-list">
+  <% page.posts.each(function(post){ %>
+    <%- partial('partial/post-card', {post: post}) %>
+  <% }) %>
+</div>
+<%- partial('partial/pagination') %>

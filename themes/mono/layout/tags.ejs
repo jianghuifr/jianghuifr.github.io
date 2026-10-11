@@ -1,0 +1,9 @@
+<%# 标签索引：整块垂直居中（见 theme.css 的 .main-content:has(> .index-page)） %>
+<div class="page index-page">
+  <h1>标签</h1>
+  <div class="tag-cloud">
+    <% site.tags.sort('name').each(function(tag){ %>
+      <a class="tag-cloud-item" href="<%- url_for(tag.path) %>"><%= tag.name %><span class="tag-cloud-count"><%= tag.posts.length %></span></a>
+    <% }) %>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<%# 分类索引：整块垂直居中（见 theme.css 的 .main-content:has(> .index-page)） %>
+<div class="page index-page">
+  <h1>分类</h1>
+  <div class="category-list">
+    <% site.categories.sort('name').each(function(cat){ %>
+      <a class="category-list-item" href="<%- url_for(cat.path) %>">
+        <span class="category-list-name"><%= cat.name %></span>
+        <span class="category-list-count"><%= cat.posts.length %></span>
+      </a>
+    <% }) %>
+  </div>
+</div>
