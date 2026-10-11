@@ -1,0 +1,7 @@
+<h1 class="sr-only">标签：<%= page.tag %></h1>
+<div class="post-list">
+  <% page.posts.each(function(post){ %>
+    <%- partial('partial/post-card', {post: post}) %>
+  <% }) %>
+</div>
+<%- partial('partial/pagination') %>

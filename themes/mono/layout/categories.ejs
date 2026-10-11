@@ -1,0 +1,9 @@
+<h1 class="sr-only">分类</h1>
+<div class="category-list">
+  <% site.categories.sort('name').each(function(cat){ %>
+    <a class="category-list-item" href="<%- url_for(cat.path) %>">
+      <span class="category-list-name"><%= cat.name %></span>
+      <span class="category-list-count"><%= cat.posts.length %></span>
+    </a>
+  <% }) %>
+</div>
